@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lentes de Contato Dental | Clínica Thompson — Santana, SP</title>
+<meta name="description" content="Transforme seu sorriso em poucos dias com lentes de contato dental. Procedimento indolor, resultado natural e planejamento digital com iTero 5D na Clínica Thompson, Santana, Zona Norte SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#EEF1F8;
+    --bg-soft-2:#F6F4EE;
+    --gold:#B9812E;
+    --gold-deep:#8F631F;
+    --gold-light:#D9AD68;
+    --teal:#153F38;
+    --teal-deep:#0D2C27;
+    --mint:#22B57C;
+    --mint-deep:#159463;
+    --ink:#1E2430;
+    --ink-soft:#5C6274;
+    --line:#E4E2DA;
+    --white:#FFFFFF;
+    --radius:22px;
+    --ease:cubic-bezier(.16,.84,.44,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold-deep);margin-bottom:16px;}
+  .eyebrow::before{content:'';width:22px;height:1.5px;background:var(--gold);display:inline-block;}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:100px;font-weight:600;font-size:15px;border:none;cursor:pointer;transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .3s;white-space:nowrap;}
+  .btn-teal{background:var(--teal);color:#fff;box-shadow:0 10px 30px -12px rgba(21,63,56,.55);}
+  .btn-teal:hover{transform:translateY(-3px);box-shadow:0 16px 34px -10px rgba(21,63,56,.6);background:var(--teal-deep);}
+  .btn-mint{background:var(--mint);color:#fff;box-shadow:0 10px 26px -12px rgba(34,181,124,.55);}
+  .btn-mint:hover{transform:translateY(-3px);background:var(--mint-deep);}
+  .btn-gold{background:var(--gold);color:#fff;box-shadow:0 10px 26px -12px rgba(185,129,46,.55);}
+  .btn-gold:hover{transform:translateY(-3px);background:var(--gold-deep);}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-deep);}
+  .btn svg{width:17px;height:17px;flex-shrink:0;}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .4s, box-shadow .4s, padding .4s;padding:22px 0;}
+  header.scrolled{border-color:var(--line);box-shadow:0 6px 30px -18px rgba(20,20,20,.25);padding:14px 0;}
+  nav{display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto;padding:0 32px;}
+  .logo img{height:40px;width:auto;}
+  .nav-links{display:flex;gap:38px;align-items:center;}
+  .nav-links a{font-size:14.5px;font-weight:500;color:var(--ink);position:relative;padding:4px 0;}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--gold);transition:width .35s var(--ease);}
+  .nav-links a:hover::after{width:100%;}
+
+  .hero{position:relative;padding:170px 0 100px;background:linear-gradient(180deg,#fff 0%, var(--bg-soft) 100%);overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .hero h1{font-size:clamp(36px,4.6vw,56px);font-weight:500;line-height:1.1;color:var(--ink);letter-spacing:-.01em;}
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--gold-deep);}
+  .hero p.sub{margin-top:22px;font-size:17.5px;line-height:1.65;color:var(--ink-soft);max-width:480px;}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;}
+  .badge{display:flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:100px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--teal);}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+  .hero-cta{margin-top:36px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+  .hero-note{font-size:13px;color:var(--ink-soft);margin-top:14px;}
+
+  .hero-visual{position:relative;height:560px;display:flex;align-items:center;justify-content:center;}
+  .orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;}
+  .orb-1{width:340px;height:340px;background:radial-gradient(circle,var(--gold-light),transparent 70%);top:-30px;right:-40px;}
+  .orb-2{width:280px;height:280px;background:radial-gradient(circle,#B7E8D2,transparent 70%);bottom:-20px;left:-30px;}
+  .woman-stage{position:relative;width:100%;max-width:420px;height:540px;perspective:1200px;}
+  .woman-photo{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;transform-style:preserve-3d;}
+  .woman-photo img{width:100%;max-width:400px;filter:drop-shadow(0 40px 60px rgba(21,63,56,.28));}
+  .float-tag{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -18px rgba(20,20,20,.25);font-size:12.5px;font-weight:600;color:var(--teal);display:flex;align-items:center;gap:8px;}
+  .float-tag .n{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'Fraunces',serif;flex-shrink:0;}
+  .tag-a{top:10%;left:-4%;}
+  .tag-b{bottom:14%;right:-4%;}
+
+  .trust{padding:30px 0 100px;}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:5;}
+  .trust-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 22px;text-align:center;box-shadow:0 24px 50px -30px rgba(20,20,20,.18);}
+  .trust-card .icon{width:56px;height:56px;margin:0 auto 16px;border-radius:16px;background:var(--bg-soft-2);display:flex;align-items:center;justify-content:center;}
+  .trust-card .icon svg{width:26px;height:26px;stroke:var(--gold-deep);}
+  .trust-card h3{font-size:15.5px;font-weight:600;font-family:'Inter',sans-serif;color:var(--ink);line-height:1.4;}
+
+  section{padding:110px 0;}
+  .section-soft{background:var(--bg-soft-2);}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .split.rev .visual{order:2;}
+  h2{font-size:clamp(28px,3.2vw,42px);font-weight:500;line-height:1.16;color:var(--ink);}
+  h2 em{font-style:italic;color:var(--gold-deep);font-weight:400;}
+  .lead{font-size:17px;line-height:1.75;color:var(--ink-soft);margin-top:20px;}
+  .lead + .lead{margin-top:14px;}
+  .lead b{color:var(--ink);font-weight:600;}
+
+  .visual-frame{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,#fff,#EEEBE1);border:1px solid var(--line);aspect-ratio:1/1.05;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px -30px rgba(21,63,56,.25);}
+  .visual-frame svg{width:70%;}
+
+  .authority{background:var(--teal);color:#fff;position:relative;overflow:hidden;}
+  .authority::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 15%, rgba(217,173,104,.18), transparent 55%);}
+  .authority .eyebrow{color:var(--gold-light);}
+  .authority .eyebrow::before{background:var(--gold-light);}
+  .authority h2{color:#fff;}
+  .authority h2 em{color:var(--gold-light);}
+  .authority .lead{color:rgba(255,255,255,.72);}
+  .method-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px;}
+  .method-badge{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 16px;}
+  .method-badge svg{width:20px;height:20px;stroke:var(--gold-light);flex-shrink:0;margin-top:2px;}
+  .method-badge span{font-size:14px;font-weight:500;line-height:1.4;}
+  .authority-visual{position:relative;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;}
+  .stat-float{position:absolute;bottom:24px;left:24px;right:24px;background:rgba(255,255,255,.96);border-radius:16px;padding:18px 20px;display:flex;gap:26px;}
+  .stat-float div b{display:block;font-family:'Fraunces',serif;font-size:22px;color:var(--teal);}
+  .stat-float div span{font-size:11px;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:.03em;}
+
+  .explainer{max-width:820px;margin:0 auto;text-align:center;}
+  .explainer .lead{max-width:680px;margin-left:auto;margin-right:auto;}
+
+  .tech-list{margin-top:28px;display:flex;flex-direction:column;gap:16px;}
+  .tech-item{display:flex;gap:14px;align-items:flex-start;}
+  .tech-item .check{width:24px;height:24px;border-radius:50%;background:var(--gold);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+  .tech-item .check svg{width:13px;height:13px;stroke:#fff;stroke-width:3;}
+  .tech-item p{font-size:15.5px;color:var(--ink);font-weight:500;}
+  .scan-visual{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1/1.05;display:flex;align-items:center;justify-content:center;}
+  .scan-line{position:absolute;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);box-shadow:0 0 18px 2px var(--gold-light);}
+
+  /* BANNER */
+  .banner{background:linear-gradient(120deg,var(--gold-deep),var(--gold));text-align:center;color:#fff;padding:64px 32px;}
+  .banner h3{font-family:'Fraunces',serif;font-size:clamp(22px,3vw,30px);font-weight:500;margin-bottom:26px;}
+
+  /* GALLERY reused */
+  .gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:220px 220px;gap:16px;margin-top:44px;}
+  .g-item{border-radius:20px;overflow:hidden;position:relative;box-shadow:0 24px 50px -30px rgba(20,20,20,.25);}
+  .g-item img{width:100%;height:100%;object-fit:cover;}
+
+  /* TESTIMONIALS */
+  .smile-strip{display:flex;gap:14px;margin-top:44px;overflow:hidden;border-radius:20px;}
+  .smile-strip .s-item{flex:1;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#F3EFE4,#E7E1CF);display:flex;align-items:center;justify-content:center;}
+  .smile-strip .s-item svg{width:44%;opacity:.7;}
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;}
+  .quote-card{background:var(--bg-soft-2);border-radius:18px;padding:28px;}
+  .quote-card p{font-style:italic;color:var(--ink);font-size:15.5px;line-height:1.65;margin-bottom:20px;}
+  .quote-author{display:flex;align-items:center;gap:12px;}
+  .q-avatar{width:46px;height:46px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:16px;flex-shrink:0;}
+  .quote-author div b{display:block;color:var(--gold-deep);font-size:14px;font-weight:700;}
+  .quote-author div span{font-size:12.5px;color:var(--ink-soft);}
+
+  /* FAQ */
+  .faq-list{max-width:800px;margin:44px auto 0;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:24px 4px;background:none;border:none;text-align:left;font-family:'Fraunces',serif;font-size:18px;font-weight:500;color:var(--ink);cursor:pointer;}
+  .faq-q .plus{width:22px;height:22px;flex-shrink:0;position:relative;margin-left:20px;}
+  .faq-q .plus::before,.faq-q .plus::after{content:'';position:absolute;background:var(--gold-deep);top:50%;left:50%;transform:translate(-50%,-50%);transition:transform .35s var(--ease);}
+  .faq-q .plus::before{width:16px;height:2px;}
+  .faq-q .plus::after{width:2px;height:16px;}
+  .faq-item.open .plus::after{transform:translate(-50%,-50%) rotate(90deg) scale(0);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);}
+  .faq-a p{padding:0 4px 26px;font-size:15.5px;line-height:1.7;color:var(--ink-soft);max-width:680px;}
+
+  /* ADDRESS/MAP */
+  .addr-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;margin-top:44px;align-items:start;}
+  .addr-block h4{font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--gold-deep);margin-bottom:10px;}
+  .addr-block p{font-size:15px;color:var(--ink-soft);line-height:1.7;margin-bottom:26px;}
+  .map-frame{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(20,20,20,.25);aspect-ratio:16/10;}
+  .map-frame iframe{width:100%;height:100%;border:0;}
+
+  .final-cta{background:linear-gradient(160deg,var(--teal),var(--teal-deep));border-radius:32px;padding:70px 60px;text-align:center;position:relative;overflow:hidden;margin:0 32px;}
+  .final-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 20%, rgba(217,173,104,.16), transparent 50%),radial-gradient(circle at 80% 80%, rgba(217,173,104,.12), transparent 50%);}
+  .final-cta h2{color:#fff;position:relative;max-width:680px;margin:0 auto;}
+  .final-cta .lead{color:rgba(255,255,255,.72);max-width:600px;margin:20px auto 0;position:relative;}
+  .final-cta .btn{margin-top:34px;position:relative;}
+
+  footer{background:var(--gold-deep);color:#fff;padding:64px 0 0;margin-top:110px;}
+  .footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.2);}
+  .footer-logo img{height:44px;width:auto;filter:brightness(0) invert(1);opacity:.95;}
+  .socials{display:flex;gap:10px;margin-top:22px;}
+  .socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;transition:background .3s;}
+  .socials a:hover{background:rgba(255,255,255,.3);}
+  .socials svg{width:16px;height:16px;stroke:#fff;}
+  footer h4{font-size:14px;font-weight:700;margin-bottom:18px;text-transform:uppercase;letter-spacing:.04em;}
+  footer .flinks li{margin-bottom:11px;font-size:14.5px;}
+  footer .flinks a:hover{text-decoration:underline;}
+  .contact-item{display:flex;gap:12px;margin-bottom:16px;font-size:14.5px;line-height:1.5;}
+  .contact-item svg{width:17px;height:17px;flex-shrink:0;margin-top:2px;stroke:#fff;}
+  .foot-bottom{display:flex;justify-content:space-between;padding:22px 0;font-size:12.5px;color:rgba(255,255,255,.75);}
+
+  /* VIDEO SECTIONS */
+  .video-fold{background:linear-gradient(180deg,var(--bg-soft) 0%, #fff 100%);padding:90px 0 110px;}
+  .video-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center;}
+  .phone-frame{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:#0D2C27;box-shadow:0 40px 80px -30px rgba(21,63,56,.4),0 0 0 8px #fff,0 0 0 9px var(--line);}
+  .phone-frame video{width:100%;height:100%;object-fit:cover;display:block;}
+  .phone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:70px;height:18px;background:#0D2C27;border-radius:100px;z-index:3;}
+  .play-badge{position:absolute;bottom:16px;left:16px;background:rgba(255,255,255,.92);border-radius:100px;padding:8px 14px;font-size:11.5px;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:6px;z-index:3;}
+  .play-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);}
+  .video-check{display:flex;flex-direction:column;gap:14px;margin-top:26px;}
+
+  .testi-video-wrap{display:flex;gap:40px;align-items:center;margin-top:50px;flex-wrap:wrap;}
+  .testi-video{flex:0 0 260px;}
+  .testi-video .phone-frame{max-width:260px;}
+  .testi-video-text{flex:1;min-width:260px;}
+
+  /* RESULTADOS REAIS — before/after cards */
+  .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;}
+  .ba-card{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/1.05;box-shadow:0 24px 50px -30px rgba(21,63,56,.3);border:1px solid var(--line);}
+  .ba-card .ba-half{position:absolute;inset:0;background-repeat:no-repeat;}
+  .ba-card .ba-after{clip-path:inset(0 0 0 50%);}
+  .ba-card .ba-handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06);cursor:ew-resize;z-index:5;touch-action:none;}
+  .ba-card .ba-handle::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 8px 24px -8px rgba(0,0,0,.3);}
+  .ba-card .ba-handle .arrows{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;display:flex;gap:3px;}
+  .ba-card .ba-label{position:absolute;bottom:14px;padding:5px 12px;border-radius:100px;background:rgba(255,255,255,.92);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);z-index:2;}
+  .ba-card .ba-before .ba-label{left:14px;}
+  .ba-card .ba-after .ba-label{right:14px;}
+
+  .reveal{opacity:0;transform:translateY(36px);}
+
+  @media(max-width:920px){
+    .nav-links{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero{padding:130px 0 70px;}
+    .hero-visual{height:420px;margin-top:20px;}
+    .trust-grid{grid-template-columns:1fr 1fr;margin-top:36px;}
+    .split,.split.rev,.addr-grid{grid-template-columns:1fr;gap:36px;}
+    .split.rev .visual{order:0;}
+    section{padding:70px 0;}
+    .method-badges{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:30px;}
+    .final-cta{padding:50px 26px;margin:0 20px;}
+    .foot-bottom{flex-direction:column;gap:8px;text-align:center;}
+    .wrap{padding:0 20px;}
+    .gallery-grid{grid-template-columns:1fr !important;grid-template-rows:auto !important;}
+    .gallery-grid .g-item{grid-row:auto !important;height:260px;}
+    .quotes{grid-template-columns:1fr;}
+    .smile-strip{flex-wrap:wrap;}
+    .smile-strip .s-item{flex:1 1 40%;}
+    .video-split{grid-template-columns:1fr;gap:36px;}
+    .testi-video-wrap{flex-direction:column;}
+    .results-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:560px){
+    .results-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav>
+    <div class="logo"><img src="images/img-01.webp" alt="Clínica Thompson — O alto nível da odontologia"></div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Sobre nós</a>
+      <a href="#">Procedimentos</a>
+      <a href="#">Contato</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#agendar" class="btn btn-teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Agendar avaliação
+      </a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Lentes de contato dental · Santana, Zona Norte</div>
+      <h1 class="reveal">Transforme seu sorriso em <em>poucos dias</em> com lentes de contato dental</h1>
+      <p class="sub reveal">Procedimento rápido, sem dor e com resultados naturais — planejamento digital com iTero 5D e avaliação gratuita com especialistas na Clínica Thompson.</p>
+      <div class="badges reveal">
+        <div class="badge"><span class="dot"></span>Procedimento indolor</div>
+        <div class="badge"><span class="dot"></span>Resultado natural</div>
+        <div class="badge"><span class="dot"></span>Planejamento digital iTero 5D</div>
+        <div class="badge"><span class="dot"></span>Atendimento premium em Santana</div>
+      </div>
+      <div class="hero-cta reveal">
+        <a href="#agendar" class="btn btn-mint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Quero transformar meu sorriso!
+        </a>
+        <a href="#autoridade" class="btn btn-ghost">Conhecer o tratamento</a>
+      </div>
+      <p class="hero-note reveal">Avaliação gratuita com especialistas — vagas limitadas nesta semana.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="woman-stage" id="womanStage">
+        <div class="woman-photo" id="womanPhoto">
+          <img src="images/img-02.webp" alt="Paciente sorrindo após lentes de contato dental — Clínica Thompson">
+        </div>
+      </div>
+      <div class="float-tag tag-a"><span class="n">5D</span> Escaneamento iTero</div>
+      <div class="float-tag tag-b"><span class="n">✓</span> Resultado 100% natural</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO EXPLICATIVO — SEGUNDA DOBRA -->
+<section class="video-fold">
+  <div class="wrap video-split">
+    <div class="reveal">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <video src="videos/video-01.mp4" controls playsinline preload="metadata"></video>
+        <div class="play-badge"><span class="dot"></span>Assista agora</div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow reveal">Entenda em 1 minuto</div>
+      <h2 class="reveal">O que são <em>lentes de contato dental</em>?</h2>
+      <p class="lead reveal">Assista ao vídeo e entenda, na prática, como funciona o procedimento que está transformando sorrisos na Clínica Thompson — do planejamento digital ao resultado final.</p>
+      <div class="video-check">
+        <div class="tech-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><path d="M20 6L9 17l-5-5"/></svg></span><p>Como é feito o procedimento, passo a passo</p></div>
+        <div class="tech-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><path d="M20 6L9 17l-5-5"/></svg></span><p>Diferença entre lentes e outros tratamentos estéticos</p></div>
+        <div class="tech-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><path d="M20 6L9 17l-5-5"/></svg></span><p>O que esperar do resultado final</p></div>
+      </div>
+      <a href="#agendar" class="btn btn-mint reveal" style="margin-top:30px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Quero transformar meu sorriso!
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR (4 cards preserved) -->
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Procedimento indolor e rápido</h3>
+      </div>
+      <div class="trust-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2c-3.5 0-6 2.5-6 6 0 3 1.5 4.5 2 7.5.4 2.5 1 6.5 2.5 6.5s1.6-3.5 2-5c.2-1 .5-1.5 1-1.5s.8.5 1 1.5c.4 1.5.5 5 2 5s2.1-4 2.5-6.5c.5-3 2-4.5 2-7.5 0-3.5-2.5-6-6-6"/></svg></div>
+        <h3>Corrige cor, espaçamento e formato dos dentes</h3>
+      </div>
+      <div class="trust-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2c-3.5 0-6 2.5-6 6 0 3 1.5 4.5 2 7.5.4 2.5 1 6.5 2.5 6.5s1.6-3.5 2-5c.2-1 .5-1.5 1-1.5s.8.5 1 1.5c.4 1.5.5 5 2 5s2.1-4 2.5-6.5c.5-3 2-4.5 2-7.5 0-3.5-2.5-6-6-6"/><path d="M4 4l1.5 1.5M20 4l-1.5 1.5" stroke-linecap="round"/></svg></div>
+        <h3>Resultado natural</h3>
+      </div>
+      <div class="trust-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 21h10M12 18v3"/></svg></div>
+        <h3>Planejamento digital com iTero 5D, atendimento e estrutura premium</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEFINITION -->
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow reveal">O que são lentes de contato dental</div>
+      <h2 class="reveal">Um sorriso <em>novo</em>, preservando a naturalidade dos seus dentes</h2>
+      <p class="lead reveal">As lentes de contato dental são <b>facetas ultrafinas de porcelana ou resina</b>, aplicadas sobre a superfície dos dentes para corrigir cor, formato, tamanho e espaçamento — com o mínimo desgaste da estrutura dental.</p>
+      <p class="lead reveal">O resultado é um sorriso <b>alinhado, branco e com aparência natural</b>, alcançado em poucas sessões e sem o desconforto de outros procedimentos estéticos mais invasivos.</p>
+      <a href="#agendar" class="btn btn-gold reveal" style="margin-top:28px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Falar com um especialista
+      </a>
+    </div>
+    <div class="visual-frame reveal" id="defVisual" style="padding:0;overflow:hidden;">
+      <img src="images/img-03.webp" alt="Resultado real de lentes de contato dental — Clínica Thompson" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORITY -->
+<section class="authority" id="autoridade">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Conduzido por quem entende do assunto</div>
+      <h2 class="reveal">Seu sorriso conduzido pela <em>Dra. Tamara Furlan</em></h2>
+      <p class="lead reveal"><b>Dra. Tamara Monteiro Furlan | CRO-SP 94.038</b><br>Responsável técnica da Clínica Thompson, com ampla experiência em odontologia estética, planejamento digital do sorriso e reabilitação com lentes de contato dental. Conduz cada caso unindo técnica apurada, previsibilidade e um atendimento verdadeiramente humanizado.</p>
+      <div class="method-badges">
+        <div class="method-badge reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Planejamento digital do sorriso</span></div>
+        <div class="method-badge reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Escaneamento com iTero 5D</span></div>
+        <div class="method-badge reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Resultados naturais e duradouros</span></div>
+        <div class="method-badge reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Atendimento humanizado e individualizado</span></div>
+      </div>
+    </div>
+    <div class="authority-visual reveal" style="padding:0;">
+      <img src="images/img-04.webp" alt="Dra. Tamara Furlan — Clínica Thompson" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+      <div class="stat-float">
+        <div><b>100%</b><span>Planejamento digital</span></div>
+        <div><b>iTero 5D</b><span>Simulação prévia</span></div>
+        <div><b>Natural</b><span>Resultado final</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- iTERO TECH -->
+<section>
+  <div class="wrap split rev">
+    <div class="visual">
+      <div class="scan-visual reveal" style="background:linear-gradient(160deg,#0F2E29,#153F38);">
+        <div class="scan-line" id="scanLine" style="top:30%;z-index:2;"></div>
+        <svg viewBox="0 0 200 200" fill="none">
+          <path d="M60 40 Q100 20 140 40 L146 90 Q148 106 100 108 Q52 106 54 90 Z" fill="none" stroke="#D9AD68" stroke-width="1.5"/>
+          <g stroke="#D9AD68" stroke-width="1" opacity=".5">
+            <ellipse cx="100" cy="70" rx="50" ry="14"/>
+            <ellipse cx="100" cy="55" rx="40" ry="11"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow reveal">Tecnologia a favor da precisão</div>
+      <h2 class="reveal">Veja uma simulação do seu <em>novo sorriso</em> antes de começar</h2>
+      <p class="lead reveal">Com o escaneamento digital iTero 5D, você não precisa passar pelo desconforto das moldagens tradicionais. A tecnologia registra sua boca em poucos minutos, auxilia no planejamento e apresenta uma simulação digital da evolução do seu sorriso.</p>
+      <div class="tech-list">
+        <div class="tech-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><path d="M20 6L9 17l-5-5"/></svg></span><p>Sem massa de moldagem</p></div>
+        <div class="tech-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><path d="M20 6L9 17l-5-5"/></svg></span><p>Escaneamento rápido e confortável</p></div>
+        <div class="tech-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><path d="M20 6L9 17l-5-5"/></svg></span><p>Simulação digital do sorriso</p></div>
+        <div class="tech-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><path d="M20 6L9 17l-5-5"/></svg></span><p>Planejamento mais preciso e melhor experiência</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<section class="banner" style="padding:0;">
+  <div class="wrap" style="padding:64px 32px;">
+    <h3 class="reveal">Vagas limitadas para avaliação gratuita nesta semana!</h3>
+    <a href="#agendar" class="btn btn-mint reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Quero transformar meu sorriso!
+    </a>
+  </div>
+</section>
+
+<!-- ESTRUTURA GALLERY -->
+<section class="section-soft">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center;display:flex;">Estrutura Thompson</div>
+    <h2 class="reveal" style="text-align:center;max-width:680px;margin:0 auto;">Estrutura e tecnologia de <em>última geração</em>, no coração de Santana</h2>
+    <p class="lead reveal" style="text-align:center;max-width:640px;margin-left:auto;margin-right:auto;">Consultórios equipados com scanner digital, planejamento 3D e uma vista privilegiada da cidade — para que cada etapa da sua transformação aconteça em um ambiente premium.</p>
+    <div class="gallery-grid">
+      <div class="g-item reveal" style="grid-row:1/3;"><img src="images/img-05.webp" alt="Consultório odontológico Clínica Thompson"></div>
+      <div class="g-item reveal"><img src="images/img-06.webp" alt="Ambiente da Clínica Thompson"></div>
+      <div class="g-item reveal"><img src="images/img-07.webp" alt="Consultório com scanner digital iTero"></div>
+      <div class="g-item reveal"><img src="images/img-08.webp" alt="Sala de atendimento com vista para São Paulo"></div>
+      <div class="g-item reveal"><img src="images/img-09.webp" alt="Fachada do edifício da Clínica Thompson em Santana"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS REAIS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center;display:flex;">Antes e depois</div>
+    <h2 class="reveal" style="text-align:center;max-width:680px;margin:0 auto;">Resultados <em>reais</em> de pacientes da Clínica Thompson</h2>
+    <p class="lead reveal" style="text-align:center;max-width:600px;margin-left:auto;margin-right:auto;">Arraste o cursor sobre cada foto para comparar o antes e o depois de tratamentos conduzidos pela Dra. Tamara Furlan.</p>
+    <div class="results-grid">
+      <div class="ba-card reveal">
+        <div class="ba-half ba-before" style="background-image:url('images/img-10.webp');background-size:100% 200%;background-position:top;"><span class="ba-label">Antes</span></div>
+        <div class="ba-half ba-after" style="background-image:url('images/img-10.webp');background-size:100% 200%;background-position:bottom;"><span class="ba-label">Depois</span></div>
+        <div class="ba-handle"><div class="arrows"><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M8 1L1 7l7 6z"/></svg><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M1 1l7 6-7 6z"/></svg></div></div>
+      </div>
+      <div class="ba-card reveal">
+        <div class="ba-half ba-before" style="background-image:url('images/img-11.webp');background-size:100% 200%;background-position:top;"><span class="ba-label">Antes</span></div>
+        <div class="ba-half ba-after" style="background-image:url('images/img-11.webp');background-size:100% 200%;background-position:bottom;"><span class="ba-label">Depois</span></div>
+        <div class="ba-handle"><div class="arrows"><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M8 1L1 7l7 6z"/></svg><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M1 1l7 6-7 6z"/></svg></div></div>
+      </div>
+      <div class="ba-card reveal">
+        <div class="ba-half ba-before" style="background-image:url('images/img-12.webp');background-size:100% 200%;background-position:top;"><span class="ba-label">Antes</span></div>
+        <div class="ba-half ba-after" style="background-image:url('images/img-12.webp');background-size:100% 200%;background-position:bottom;"><span class="ba-label">Depois</span></div>
+        <div class="ba-handle"><div class="arrows"><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M8 1L1 7l7 6z"/></svg><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M1 1l7 6-7 6z"/></svg></div></div>
+      </div>
+      <div class="ba-card reveal">
+        <div class="ba-half ba-before" style="background-image:url('images/img-13.webp');background-size:200% 100%;background-position:left;"><span class="ba-label">Antes</span></div>
+        <div class="ba-half ba-after" style="background-image:url('images/img-13.webp');background-size:200% 100%;background-position:right;"><span class="ba-label">Depois</span></div>
+        <div class="ba-handle"><div class="arrows"><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M8 1L1 7l7 6z"/></svg><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M1 1l7 6-7 6z"/></svg></div></div>
+      </div>
+      <div class="ba-card reveal">
+        <div class="ba-half ba-before" style="background-image:url('images/img-14.webp');background-size:100% 200%;background-position:top;"><span class="ba-label">Antes</span></div>
+        <div class="ba-half ba-after" style="background-image:url('images/img-14.webp');background-size:100% 200%;background-position:bottom;"><span class="ba-label">Depois</span></div>
+        <div class="ba-handle"><div class="arrows"><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M8 1L1 7l7 6z"/></svg><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M1 1l7 6-7 6z"/></svg></div></div>
+      </div>
+      <div class="ba-card reveal">
+        <div class="ba-half ba-before" style="background-image:url('images/img-15.webp');background-size:100% 200%;background-position:top;"><span class="ba-label">Antes</span></div>
+        <div class="ba-half ba-after" style="background-image:url('images/img-15.webp');background-size:100% 200%;background-position:bottom;"><span class="ba-label">Depois</span></div>
+        <div class="ba-handle"><div class="arrows"><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M8 1L1 7l7 6z"/></svg><svg width="8" height="12" viewBox="0 0 9 14" fill="#153F38"><path d="M1 1l7 6-7 6z"/></svg></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center;display:flex;">Depoimentos reais</div>
+    <h2 class="reveal" style="text-align:center;">Aqui nossa estrela é <em>você!</em></h2>
+    <div class="smile-strip">
+      <div class="s-item reveal"><img src="images/img-03.webp" alt="Sorriso real de paciente — Clínica Thompson" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="s-item reveal"><img src="images/img-16.webp" alt="Sorriso real de paciente — Clínica Thompson" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="s-item reveal"><img src="images/img-17.webp" alt="Sorriso real de paciente — Clínica Thompson" style="width:100%;height:100%;object-fit:cover;"></div>
+    </div>
+    <div class="testi-video-wrap">
+      <div class="testi-video reveal">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <video src="videos/video-02.mp4" controls playsinline preload="metadata"></video>
+          <div class="play-badge"><span class="dot"></span>Depoimento real</div>
+        </div>
+      </div>
+      <div class="testi-video-text reveal">
+        <div class="quotes" style="grid-template-columns:1fr;margin-top:0;">
+          <div class="quote-card">
+            <p>"Sempre sonhei com um sorriso alinhado e branco, mas queria algo natural. As lentes da Clínica Thompson superaram minhas expectativas!"</p>
+            <div class="quote-author">
+              <div class="q-avatar">S</div>
+              <div><b>Simone Alice, 45 anos</b><span>Lisboa/Portugal</span></div>
+            </div>
+          </div>
+          <div class="quote-card">
+            <p>"O antes e depois é inacreditável! Todo o processo foi rápido, confortável e com muito carinho da Dra. Tamara e equipe."</p>
+            <div class="quote-author">
+              <div class="q-avatar">P</div>
+              <div><b>Patricia Carrara, 51 anos</b><span>Moema/SP</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="#agendar" class="btn btn-mint reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Quero saber como alinhar meu sorriso
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-soft">
+  <div class="wrap" style="max-width:900px;">
+    <h2 class="reveal" style="text-align:center;">Perguntas <em>Frequentes</em></h2>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q">O procedimento com lentes é reversível? <span class="plus"></span></button>
+        <div class="faq-a" style="max-height:200px;"><p>As lentes são consideradas permanentes, pois envolvem desgaste mínimo da estrutura dental. A decisão deve ser bem avaliada com orientação profissional.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">As lentes desgastam meus dentes? <span class="plus"></span></button>
+        <div class="faq-a"><p>O desgaste é mínimo e, em muitos casos, realizado sem a necessidade de anestesia. Todo o planejamento é feito digitalmente para preservar ao máximo a estrutura natural do dente.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Qual é o tempo de duração das lentes? <span class="plus"></span></button>
+        <div class="faq-a"><p>Com os cuidados adequados e acompanhamento periódico, as lentes de contato dental podem durar muitos anos, mantendo cor e brilho ao longo do tempo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Em quanto tempo vejo o resultado? <span class="plus"></span></button>
+        <div class="faq-a"><p>Na maioria dos casos, o sorriso transformado fica pronto em poucas sessões, com planejamento digital prévio para você já visualizar o resultado esperado.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Qual o custo médio? <span class="plus"></span></button>
+        <div class="faq-a"><p>O valor varia conforme o número de dentes tratados e o material escolhido. Na avaliação gratuita, você recebe um orçamento personalizado para o seu caso.</p></div>
+      </div>
+    </div>
+
+    <div class="addr-grid">
+      <div class="addr-block reveal">
+        <h4>Endereço</h4>
+        <p>R. Conselheiro Saraiva, 207 – Sala 705 – Edifício K1 - Santana, São Paulo – SP, 02037-020</p>
+        <h4>Contato</h4>
+        <p>WhatsApp: (11) 96261-3000<br>Telefone: (11) 2609-3000<br>Instagram: @thompsonodontologia</p>
+      </div>
+      <div class="map-frame reveal">
+        <iframe src="https://www.google.com/maps?q=R.+Conselheiro+Saraiva,+207+-+Santana,+S%C3%A3o+Paulo+-+SP,+02037-020&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="agendar" style="padding-top:0;margin-top:100px;">
+  <div class="final-cta">
+    <div class="eyebrow reveal" style="justify-content:center;color:var(--gold-light);">Descubra se lentes de contato são indicadas para você</div>
+    <h2 class="reveal">Transforme seu sorriso em poucos dias,<br>com naturalidade e segurança</h2>
+    <p class="lead reveal">Agende sua avaliação gratuita na Clínica Thompson e descubra, com planejamento digital e simulação prévia, como alcançar o sorriso que você sempre quis — sem dor e com resultado natural.</p>
+    <a href="#" class="btn btn-mint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Quero transformar meu sorriso!
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="images/img-01.webp" alt="Clínica Thompson"></div>
+        <div class="socials">
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Procedimentos</h4>
+        <ul class="flinks">
+          <li><a href="#">Invisalign</a></li>
+          <li><a href="#">Lente de Contato Dental</a></li>
+          <li><a href="#">Implantes</a></li>
+          <li><a href="#">Remoção de Siso</a></li>
+          <li><a href="#">Periodontia</a></li>
+          <li><a href="#">Harmonização Facial</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Encontre-nos</h4>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>R. Conselheiro Saraiva, 207 - Sala 705 - Edifício K1 - Santana, São Paulo - SP, 02037-020</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.4 2.1L8 10.3a16 16 0 0 0 6 6l1.5-1.4a2 2 0 0 1 2.1-.4c1 .4 2 .6 3 .7a2 2 0 0 1 1.7 2z"/></svg>
+          <span>WhatsApp: (11) 96261-3000 · Tel: (11) 2609-3000</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          <span>@thompsonodontologia</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>RT: Tamara Monteiro Furlan CROSP: 94.038</span>
+      <span>Criação do site: CODE TURING</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+const header = document.getElementById('header');
+window.addEventListener('scroll', ()=>{ header.classList.toggle('scrolled', window.scrollY > 30); });
+
+gsap.timeline({defaults:{ease:'power3.out'}})
+  .to('.hero h1', {opacity:1, y:0, duration:1})
+  .to('.hero .sub', {opacity:1, y:0, duration:.9}, '-=.7')
+  .to('.hero .badges', {opacity:1, y:0, duration:.8}, '-=.6')
+  .to('.hero-cta', {opacity:1, y:0, duration:.8}, '-=.6')
+  .to('.hero-note', {opacity:1, y:0, duration:.6}, '-=.5')
+  .fromTo('.woman-stage', {opacity:0, scale:.9, y:40}, {opacity:1, scale:1, y:0, duration:1.2}, '-=1.2')
+  .fromTo('.float-tag', {opacity:0, y:20}, {opacity:1, y:0, stagger:.15, duration:.7}, '-=.6')
+  .fromTo('.orb', {opacity:0}, {opacity:.5, duration:1.4}, '-=1.4');
+
+document.querySelectorAll('.reveal').forEach(el=>{
+  gsap.fromTo(el, {opacity:0, y:36}, {opacity:1, y:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}});
+});
+
+const stage = document.getElementById('womanStage');
+const photo = document.getElementById('womanPhoto');
+stage.addEventListener('mousemove', (e)=>{
+  const r = stage.getBoundingClientRect();
+  const x = (e.clientX - r.left)/r.width - .5;
+  const y = (e.clientY - r.top)/r.height - .5;
+  gsap.to(photo, {rotateY: x*10, rotateX: -y*8, x: x*14, duration:.6, ease:'power2.out'});
+});
+stage.addEventListener('mouseleave', ()=>{ gsap.to(photo, {rotateY:0, rotateX:0, x:0, duration:.8, ease:'power3.out'}); });
+gsap.to(photo, {y:-12, duration:2.6, repeat:-1, yoyo:true, ease:'sine.inOut'});
+
+gsap.to('#scanLine', {top:'85%', duration:2.2, repeat:-1, yoyo:true, ease:'sine.inOut'});
+
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(o=>{ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=null; });
+    if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight+'px'; }
+  });
+});
+
+// Generic before/after card drag sliders
+document.querySelectorAll('.ba-card').forEach(card=>{
+  const after = card.querySelector('.ba-after');
+  const handle = card.querySelector('.ba-handle');
+  let dragging = false;
+  function setPct(clientX){
+    const r = card.getBoundingClientRect();
+    let pct = ((clientX - r.left)/r.width)*100;
+    pct = Math.max(6, Math.min(94, pct));
+    after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+    handle.style.left = pct+'%';
+  }
+  handle.addEventListener('mousedown', ()=> dragging=true);
+  window.addEventListener('mouseup', ()=> dragging=false);
+  window.addEventListener('mousemove', e=>{ if(dragging) setPct(e.clientX); });
+  handle.addEventListener('touchstart', ()=> dragging=true, {passive:true});
+  window.addEventListener('touchend', ()=> dragging=false);
+  window.addEventListener('touchmove', e=>{ if(dragging) setPct(e.touches[0].clientX); }, {passive:true});
+
+  ScrollTrigger.create({
+    trigger:card, start:'top 85%', once:true,
+    onEnter:()=>{
+      gsap.fromTo({v:50},{v:50},{v:66, duration:1, delay:.2, onUpdate:function(){
+        const r = card.getBoundingClientRect();
+        setPct(r.left + r.width*(this.targets()[0].v/100));
+      }});
+    }
+  });
+});
+</script>
+</body>
+</html>
